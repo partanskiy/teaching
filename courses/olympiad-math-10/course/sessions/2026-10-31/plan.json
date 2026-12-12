@@ -3,7 +3,14 @@
   "date": "2026-10-31",
   "title": "Делимость и оценки. Продолжение геометрии",
   "minutes": 90,
-  "status": "prepared_not_yet_reported_held",
+  "status": "held",
+  "outcome": {
+    "status": "held",
+    "reported_on": "2026-11-07",
+    "solved_task_refs": ["A1", "A2", "G6"],
+    "individual_vs_class_solutions": "Not specified by the teacher",
+    "evidence": "The teacher reported solving problems 1 and 2 of the advanced handout dated 2026-10-17 and problem 6 of the geometry handout dated 2026-10-24. The prepared priority order is not a record of completed tasks."
+  },
   "programme_modules": [2, 4, 6, 8, 13, 15, 20, 24],
   "handouts": [
     {"code": "A", "manifest": "../2026-10-17/advanced.json", "pdf": "../2026-10-17/advanced.pdf", "available_numbers": [1,2,3,4,5,6,7,8,9,10]},
