@@ -13,13 +13,16 @@ python scripts/build_operational_plan.py
 python scripts/export_documents.py --working-only
 python scripts/build_session_handout.py 2026-10-24
 python scripts/build_session_handout.py 2026-10-17 --variant advanced
+python scripts/build_session_handout.py 2026-11-07
+python course/sessions/2026-11-07/build_figures.py
+typst compile --creation-timestamp 1794009600 --root . course/sessions/2026-11-07/solutions.typ course/sessions/2026-11-07/solutions.pdf
 typst compile --root . course/sessions/2026-10-17/advanced-solutions.typ course/sessions/2026-10-17/advanced-solutions.pdf
 python course/sessions/2026-10-24/build_figures.py
 typst compile --root . course/sessions/2026-10-24/solutions.typ course/sessions/2026-10-24/solutions.pdf
 python scripts/build_individual_pack.py
 ```
 
-При наличии student.typ или advanced.typ сборщик компилирует Typst вместо старого Markdown/DOCX. Шаблон - course/templates/handout.typ. На 31 октября используются два прежних листка, отдельного student.typ нет.
+При наличии student.typ или advanced.typ сборщик компилирует Typst вместо старого Markdown/DOCX. Шаблон - course/templates/handout.typ. kind=thematic разрешает тематическому листку дополнительные официальные региональные и МОШ-задачи указанного класса со ссылкой на модуль программы; контрольный резерв запрещён. На 31 октября используются два прежних листка, отдельного student.typ нет. build_operational_plan.py пересобирает подробный календарь и краткий согласованный маршрут из data/operational-plan.json.
 
 export_documents.py --working-only сохраняет оба официальных файла для сдачи, обновляет рабочий DOCX через Pandoc и рабочий PDF через Typst. Это доступно без LibreOffice, который сейчас на ноутбуке не установлен. Полный экспорт и --submission-only требуют LibreOffice для официального PDF; --skip-pdf оставляет только DOCX. При отсутствии нужного конвертера команда останавливается до изменения файлов.
 
