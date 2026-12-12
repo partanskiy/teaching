@@ -4,6 +4,8 @@ import json
 from datetime import date, timedelta
 from pathlib import Path
 
+from session_tasks import validate_task
+
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -81,9 +83,7 @@ def main():
         if set(session['programme_modules']) != {item['programme_module'] for item in selected}:
             raise ValueError('Prepared session module list differs from its tasks')
         for item in selected:
-            lesson = lessons[item['programme_module']]
-            if tasks[item['id']]['reserve'] or item['id'] not in lesson['classroom'] + lesson['homework']:
-                raise ValueError('Prepared session task must belong to its module and not be reserved')
+            validate_task(item, session, tasks, lessons, session.get('kind') == 'thematic')
         prepared_sessions[slot['date']] = session
     core = [s for s in slots if s['priority'] != 'buffer']
     remaining_battles = max(plan['mathematical_battle_saturdays_estimate']
@@ -130,94 +130,74 @@ def main():
         calendar_lines.append(f"{event_names[event['event']]}: {when} ({status}).")
     calendar_summary = ' '.join(calendar_lines)
 
-    text = f'''# Рабочая последовательность занятий с октября
+    regional_start = next(e['date'] for e in calendar['events']
+                          if e['event'] == 'vsosh_regional_math' and e['region'] == 'Россия')
+    before_regional = [s for s in slots if plan['route_agreed_on'] <= s['date'] < regional_start]
+    regional_minutes = sum(lessons[s['module']]['minutes'] for s in before_regional)
+    intro = [
+        f"Согласовано {display(plan['route_agreed_on'])}. Одна пара 90 минут по субботам.",
+        plan['required_work_policy'],
+        plan['unfinished_handouts_policy'],
+        calendar_summary,
+        f"Число занятий с даты согласования до первого тура равно {len(before_regional)} "
+        f"({regional_minutes} минут). " + ', '.join(display(s['date']) for s in before_regional)
+        + '. ' + plan['winter_break_note'],
+        f"Даты условны до подтверждения матбоёв. С учётом каникул и известных отмен доступно {len(available)} пар "
+        f"за год. После ожидаемых матбоёв останется около {capacity}. Подтверждено занятий: "
+        f"{len(plan['completed_regular_sessions'])}. Формальная программа сохраняет 34 темы и 68 академических часов.",
+    ]
+    route_text = '# Согласованный маршрут 2026/2027\n\n' + '\n\n'.join(intro)
+    route_text += '\n\n| Дата | Работа |\n| --- | --- |\n'
+    for slot in slots:
+        if not (plan['route_agreed_on'] <= slot['date'] < '2027-03-14'):
+            continue
+        title = slot.get('title', lessons[slot['module']]['title'])
+        route_text += f"| {display(slot['date'])} | {title} |\n"
+    route_text += ('\n' + plan['cancellation_policy'] + '\n\n' + plan['after_mosh_focus']
+                   + '\n\n[Данные календаря](../data/operational-plan.json). '
+                   '[Источники сроков](../research/calendar.md). '
+                   f"[Каникулы лицея]({plan['school_calendar_source']}).\n")
+    (ROOT / 'course/route-2026-2027.md').write_text(route_text)
 
-{read('program.json')['author']}. 2026/2027 учебный год. Обновлено {display(plan['updated_on'])}.
-
-Первое регулярное занятие - {display(plan['first_regular_session'])}. Вступительная олимпиада и её разбор уже прошли, но их даты и длительность не известны. Они не отмечены как проведённые пары нашей программы. Регулярных занятий, подтверждённых как проведённые, сейчас: {len(plan['completed_regular_sessions'])}.
-
-Последняя подготовленная пара, {display(current_session)}: [порядок задач и материалы преподавателя](sessions/{current_session}/teacher.md). Дата подготовки не является подтверждением проведения. [Обзор тем и фактического продвижения](route-2026-2027.md).
-
-{calendar_summary} Источники и статусы: [календарная справка](../research/calendar.md). Школьный этап 13 октября уже прошёл; участие конкретных учеников не отмечается автоматически.
-
-## Сколько занятий действительно помещается
-
-По [графику лицея 1511]({plan['school_calendar_source']}) и [подписанному учебному графику]({plan['school_calendar_pdf_source']}) 10 класс завершает учебный год {display(plan['school_year_ends_on'])}. Последняя обычная суббота - {display(plan['last_regular_saturday'])}. Между первым регулярным занятием и этой датой {len(saturdays)} суббот, из них {len(blocked)} приходятся на каникулы. Если кружок в каникулы не проводится, за весь этот период имеется {len(available)} возможных пар.
-
-Преподаватель ожидает примерно {plan['mathematical_battle_saturdays_estimate']} субботних матбоёв; их точные даты пока неизвестны. При пяти отдельных отменах из-за матбоёв остаётся около {capacity} пар по 90 минут, то есть {capacity * 2} академических часов. Прочие отмены уменьшают этот объём. Если матбой совпадает с каникулами, дважды исключать субботу не нужно. Майские субботы пока оставлены резервными: проведение кружка нужно уточнить.
-
-Кружки во время каникул допускаются общим графиком лицея, но для нашей группы такие встречи пока не подтверждены. Их отсутствие в таблице - рабочее предположение, а не утверждение о запрете. Ближайшие каникулы исключают 21 ноября; даты матбоёв ещё не сообщены.
-
-## Связь с годовой программой
-
-[Программа из 34 тем](plan.md) и документ для сдачи сохраняют ранее заданный плановый объём 68 академических часов. Это исходная годовая программа, а не журнал проведённых занятий. Рабочая последовательность ниже выбирает из неё {len(core)} основных пар и {len(slots) - len(core)} дополнительных тем в резерве. Номера тем, цели, официальные задачи и домашняя работа берутся из тех же data/lessons.json и data/tasks.json. Использование нескольких задач из модуля не означает завершение всего модуля.
-
-Соответствие тем и задач сохранено, но календарная вместимость меньше годового объёма. Сейчас нет подтверждённого расписания, которое позволяет провести все 34 пары. Домашняя работа и прошедшая вступительная олимпиада автоматически не заменяют недостающие пары. Если понадобится изменить плановый объём документа для сдачи, нужно согласованно изменить общую программу и её печатные версии; эта рабочая справка сама по себе их часы не меняет.
-
-## Как читать даты и переносить темы
-
-Даты со статусом "проведено" подтверждены преподавателем; остальные - подготовленная пара или предложения при отсутствии матбоёв и прочих отмен. "Основа" означает тему, которую стараемся сохранить; "тур" - тренировку или её разбор; "резерв" - запасную субботу. Если на резервную дату не приходится перенос, можно провести указанную дополнительную тему. Это не обещание, что матбои выпадут именно на резервные даты.
-
-При отмене пары исключаем её дату и переносим ещё не проведённую тему на следующую доступную субботу. В первую очередь занимаем резервные окна. Если отмен больше резерва, убираем углубление, но не называем две непроведённые темы одной завершённой парой. Количество задач определяется их сложностью и реальным самостоятельным поиском; геометрия 24 октября показала иной темп, чем вводные задачи по остаткам. В будущих листках учитывать уже выданные условия, даже если они встречаются среди опорных задач годовой программы.
-
-После публикации дат олимпиад учебный муниципальный тур ставим за 1-2 доступные пары до муниципального этапа; два региональных тура и их разбор - за 2-3 пары до регионального; тур МОШ и его разбор - за 1-2 пары до МОШ. Эти вехи имеют приоритет над дополнительными темами. Если регион назначат раньше предложенных январских дат, переносим пробы в декабрь, используя резерв и вытесняя дополнительные темы. Резерв после олимпиады не компенсирует пропущенную подготовку перед ней.
-
-До муниципального сохраняем чётность, остатки, углы, оценку и конструкцию, делимость и пробный тур. До регионального добавляем графы, двойной подсчёт, геометрические построения и два пробных дня с разбором. До МОШ ставим графовые конструкции, теорию чисел, геометрию и пробный тур с разбором. Эти группы тем записаны как ограничения в data/operational-plan.json: после внесения подтверждённой даты в календарь сборка остановится, если нужная подготовка назначена на день олимпиады или позже.
-
-Для учеников, прошедших на заключительный этап, после регионального создаём индивидуальную подборку более трудных задач из тем 27, 28, 30, 31 и 32 и ставим её до опубликованной даты финала. Общий календарь группы сейчас ориентирован на муниципальный, региональный и МОШ; участие в финале ещё не известно. Дата заключительного этапа 2027 года не подтверждена, а его официальных комплектов в текущем банке нет.
-
-## Предлагаемые субботы
-
-В столбце "Тема программы" указан номер из исходных 34 тем, а не фактический порядковый номер проведённой пары. В PDF по ссылкам находятся оригинальные условия; отдельные сборники также содержат решения.
-
-| Дата | Тема программы | Назначение | Задачи в классе |
-| --- | --- | --- | --- |
-'''
+    text = '# Рабочий календарь и материалы\n\n' + '\n\n'.join(intro)
+    text += ('\n\n[Краткий согласованный маршрут](route-2026-2027.md). '
+             f"[Последний готовый листок](sessions/{current_session}/student.pdf).\n\n")
+    text += '| Дата | Работа | Статус | Материалы |\n| --- | --- | --- | --- |\n'
     labels = {'core': 'Основа', 'milestone': 'Тур или разбор', 'buffer': 'Резерв'}
     for slot in slots:
         lesson = lessons[slot['module']]
-        title = f"{lesson['number']}. {lesson['title']}"
+        title = slot.get('title', lesson['title'])
         if slot['date'] in continuation_sessions:
             route = continuation_sessions[slot['date']]
-            title = route['title'] + ' (продолжение готовых листков)'
+            title = route['title']
             directory = Path(slot['route_file']).parent.relative_to('course').as_posix()
-            material = f"[порядок задач и подсказки]({directory}/teacher.md)"
+            material = f"[план и результат]({directory}/teacher.md)"
         elif slot['date'] in prepared_sessions:
             session = prepared_sessions[slot['date']]
             directory = Path(slot['session_file']).parent.relative_to('course').as_posix()
-            title = session['title'] + ' (части тем ' + ', '.join(map(str, session['programme_modules'])) + ')'
-            material = f"[{len(session['tasks'])} задач на отдельном листке]({directory}/student.pdf); [решения и сценарий]({directory}/teacher.md)"
+            title = session['title']
+            material = (f"[{len(session['tasks'])} задач]({directory}/student.pdf); "
+                        f"[материалы преподавателя]({directory}/teacher.md)")
         else:
             material = '; '.join(problem(t) for t in lesson['classroom'])
-        status = {'held': 'проведено', 'ready': 'подготовлено', 'proposed': 'предложение'}[slot['status']]
+        status = {'held': 'проведено', 'ready': 'подготовлено', 'proposed': 'условная дата'}[slot['status']]
         text += f"| {display(slot['date'])} | {title} | {labels[slot['priority']]}, {status} | {material} |\n"
-    text += '\nКаникулы, исключённые из этой таблицы: ' + ', '.join(display(str(d)) for d in blocked) + '.\n\n'
-    text += '''## Что рассказывать на ближайших парах
-
-31 октября продолжаем advanced от 17 октября и геометрию от 24 октября по двум прежним листкам. Рабочая очередь из десяти задач: A1, G10, A5, G7, A2, G9, A4, G5, A7, G6. A - advanced, G - геометрия; исходные номера сохраняются. Полные решения advanced собраны в отдельном [PDF](sessions/2026-10-17/advanced-solutions.pdf). [Сценарий](sessions/2026-10-31/teacher.md).
-
-По сообщению преподавателя 24 октября разобраны только геометрические задачи 1-4. Геометрия 5-10 и почти весь advanced остаются в работе. Оценка и конструкция переносится на 7 ноября, комбинаторика - на 14 ноября, муниципальная проба - на 28 ноября. [Задания индивидуального комплекта](individual/municipal-10-2026/tasks.pdf) и [все решения](individual/municipal-10-2026/solutions.pdf) дополняют общие пары.
-
-'''
-    for number in [2, 4, 5, 6, 11]:
-        lesson = lessons[number]
-        text += f"### {lesson['title']}\n\n{lesson['goal']} {lesson['notes']}\n\n"
-        text += 'В классе: ' + '; '.join(problem(t) for t in lesson['classroom']) + '.\n\n'
-        if lesson['homework']:
-            text += 'Домашняя подборка: ' + '; '.join(problem(t) for t in lesson['homework']) + '.\n\n'
-        text += '[Опорные решения и комментарии преподавателю](teacher.md).\n\n'
-    text += '''## Что делать с остальными темами
-
-Обязательную повторную вступительную диагностику не ставим: группа уже писала вступительную олимпиаду. Игры, крайний элемент, показатели простых делителей, симметрия и многочлены остаются дополнительными темами в резервных окнах. Бесконечный спуск, стратегии вопросов, сложные геометрические неравенства и смешанные задачи можно выбирать после основных этапов при наличии времени. Все их официальные подборки остаются в годовой программе, даже если в фактический календарь они не помещаются.
-
-При ограниченном времени до МОШ сначала сохранить тренировочный тур и разбор, затем теорию чисел и геометрию. Графовые конструкции уже поставлены перед пробным туром. Сокращённые туры в рамках пары не заменяют тренировку выносливости на настоящих 235 или 300 минутах; длинная самостоятельная проба остаётся дополнительной работой.
-
-## Как фиксировать фактическую работу
-
-После каждой пары записывать дату, тему, задачи, решённые самостоятельно и с подсказкой, и домашнюю работу. Предлагаемая дата сама по себе не означает проведённого занятия. Для изменения календаря используется data/operational-plan.json; таблица пересобирается командой python scripts/build_operational_plan.py. Подтверждённые даты матбоёв вносятся в mathematical_battle_dates, прочие отмены - в other_cancelled_dates; отменённая дата исключается из slots, а темы переносятся в оставшиеся окна. Матбой, совпавший с каникулами, не вычитает ещё одну доступную субботу. Темы и задачи изменяются через общую годовую программу, а не отдельно в этой справке.
-
-Текущие сведения о датах этапов и источниках: [календарь олимпиад](../research/calendar.md). Точные даты матбоёв и дополнительные отмены ещё требуется внести по мере появления расписания.
-'''
+    text += ('\nКаникулы: ' + ', '.join(display(str(d)) for d in blocked) + '.\n\n'
+             + plan['cancellation_policy'] + '\n\n' + plan['after_mosh_focus'] + '\n\n')
+    for session_date, route in continuation_sessions.items():
+        outcome = route.get('outcome', {})
+        if outcome.get('status') != 'held':
+            continue
+        solved_refs = outcome['solved_task_refs']
+        available_refs = [h['code'] + str(n) for h in route['handouts']
+                          for n in h['available_numbers']]
+        if len(solved_refs) != len(set(solved_refs)) or not set(solved_refs) <= set(available_refs):
+            raise ValueError('Continuation outcome must refer to distinct available tasks')
+        text += (f"{display(session_date)} разобраны {', '.join(solved_refs)}. "
+                 f"[Фактический результат](sessions/{session_date}/plan.json).\n\n")
+    text += ('Подготовленная или выданная задача не считается решённой. '
+             'Фактические результаты записываются в outcome занятия. '
+             '[Источники сроков](../research/calendar.md).\n')
     (ROOT / 'course/operational-plan.md').write_text(text)
     print(f'Operational calendar: {len(available)} candidate Saturdays, {len(core)} core sessions, '
           f'{len(blocked)} holiday Saturdays')

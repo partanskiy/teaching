@@ -10,6 +10,8 @@ from zipfile import ZIP_DEFLATED, ZipFile
 
 from lxml import etree
 
+from session_tasks import validate_task
+
 ROOT = Path(__file__).resolve().parents[1]
 W = 'http://schemas.openxmlformats.org/wordprocessingml/2006/main'
 NS = {'w': W}
@@ -38,18 +40,9 @@ def main():
         if [item['number'] for item in selected] != list(range(1, len(selected) + 1)):
             raise ValueError('Session task numbers must be consecutive')
         for item in selected:
-            task = tasks[item['id']]
-            lesson = lessons[item['programme_module']]
-            supplemental = args.variant == 'advanced' and manifest.get('kind') == 'supplemental'
-            if supplemental and (
-                task['grade'] != manifest['grade']
-                or (task['competition'], task['stage']) not in [('vsosh', 'regional'), ('mosh', 'main')]
-            ):
-                raise ValueError('Advanced selection must use official regional or MOSH tasks of its grade')
-            if task['reserve'] or (
-                item['id'] not in lesson['classroom'] + lesson['homework'] and not supplemental
-            ):
-                raise ValueError('Session task must belong to the stated module and not be reserved')
+            supplemental = (args.variant == 'advanced' and manifest.get('kind') == 'supplemental'
+                            or manifest.get('kind') == 'thematic')
+            validate_task(item, manifest, tasks, lessons, supplemental)
     if typst_source.is_file():
         pdf = session / (args.variant + '.pdf')
         timestamp = []
