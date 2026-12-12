@@ -1,5 +1,5 @@
 {
-  "verified_on": "2026-11-07",
+  "verified_on": "2026-12-12",
   "academic_year": "2026/2027",
   "events": [
     {
@@ -35,7 +35,7 @@
         10,
         11
       ],
-      "verified_on": "2026-11-07",
+      "verified_on": "2026-12-12",
       "project": 0,
       "snapshot": "research/sources/moscow-math-schedule-2026-11-07.json",
       "sources": [
@@ -44,7 +44,16 @@
         "https://vos.olimpiada.ru/docs",
         "https://vos.olimpiada.ru/subject/math"
       ],
-      "moscow_page_api_observation": "Tour 994 for grades 10-11 is dated 2026-12-04 16:00, project=0; public data edited 2026-10-27"
+      "moscow_page_api_observation": "Tour 994 for grades 10-11 is dated 2026-12-04 16:00, project=0; public data edited 2026-10-27",
+      "grade_10_materials": {
+        "checked_on": "2026-12-12",
+        "announcement": "https://vos.olimpiada.ru/news/opublikovany-zadaniya-munitsipalnogo-etapa-po-matematike-dlya-7-8-i-10-11-klassov-2026-12-09",
+        "tasks_url": "https://olympiads.mccme.ru/vmo/2027/ii-10.pdf",
+        "official_tasks_url": "https://vos.olimpiada.ru/upload/files/Arhive_tasks/2026-27/mun/math/tasks-math-10-mun-msk-26-27.pdf",
+        "solutions_status": "not_listed_in_public_cpm_or_mccme_archive",
+        "local_path": "archive/vsosh/municipal/2026-2027/moscow/21b18763f4a214_tasks-math-10-mun-msk-26-27.pdf",
+        "sha256": "21b18763f4a214e6fc34d446cf6b69ba2025b9c41967dc25e3273af5c076fa44"
+      }
     },
     {
       "event": "vsosh_municipal_math",
@@ -63,12 +72,13 @@
       "status": "published",
       "date": "2027-02-02",
       "second_day": "2027-02-03",
-      "verified_on": "2026-11-07",
+      "verified_on": "2026-12-12",
       "snapshot": "research/sources/moscow-math-schedule-2026-11-07.json",
       "sources": [
         "https://vserosolimp.edsoo.ru/region_way",
         "https://olympiads.mccme.ru/vmo/",
-        "https://vos.olimpiada.ru/subject/math"
+        "https://vos.olimpiada.ru/subject/math",
+        "https://vos.olimpiada.ru/files/m_profile_schedule/10/grafic-reg-2026.pdf"
       ],
       "latest_checked_published_season": "2026/2027",
       "order": "Приказ Минпросвещения от 08.10.2026 N 692",

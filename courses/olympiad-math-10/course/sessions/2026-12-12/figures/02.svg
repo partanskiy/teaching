@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="556.75" viewBox="0 0 500 556.75">
+<circle cx="250.00" cy="250.00" r="227.00" fill="none" stroke="#80878c" stroke-width="1.65"/>
+<circle cx="250.00" cy="391.88" r="141.88" fill="none" stroke="#80878c" stroke-width="1.65"/>
+<circle cx="168.28" cy="171.23" r="113.50" fill="none" stroke="#80878c" stroke-width="1.65"/>
+<polyline points="86.56,92.47 113.80,431.60 386.20,431.60 86.56,92.47" fill="none" stroke="#252525" stroke-width="1.7"/>
+<polyline points="113.80,431.60 250.00,533.75 386.20,431.60" fill="none" stroke="#252525" stroke-width="1.7"/>
+<polyline points="86.56,92.47 250.00,533.75" fill="none" stroke="#245778" stroke-width="1.7"/>
+<polyline points="250.00,250.00 157.58,284.23" fill="none" stroke="#245778" stroke-width="1.7"/>
+<polyline points="250.00,250.00 113.80,431.60" fill="none" stroke="#245778" stroke-width="1.7"/>
+<polyline points="250.00,250.00 386.20,431.60" fill="none" stroke="#245778" stroke-width="1.7"/>
+<circle cx="86.56" cy="92.47" r="2.5" fill="#202020"/>
+<circle cx="113.80" cy="431.60" r="2.5" fill="#202020"/>
+<circle cx="386.20" cy="431.60" r="2.5" fill="#202020"/>
+<circle cx="250.00" cy="250.00" r="2.5" fill="#202020"/>
+<circle cx="250.00" cy="533.75" r="2.5" fill="#202020"/>
+<circle cx="157.58" cy="284.23" r="2.5" fill="#202020"/>
+<text x="86.56" y="84.47" text-anchor="middle" font-family="Liberation Serif,serif" font-style="italic" font-size="18" fill="#151515" stroke="white" stroke-width="3" paint-order="stroke">A</text>
+<text x="103.80" y="443.60" text-anchor="middle" font-family="Liberation Serif,serif" font-style="italic" font-size="18" fill="#151515" stroke="white" stroke-width="3" paint-order="stroke">B</text>
+<text x="396.20" y="443.60" text-anchor="middle" font-family="Liberation Serif,serif" font-style="italic" font-size="18" fill="#151515" stroke="white" stroke-width="3" paint-order="stroke">C</text>
+<text x="261.00" y="247.00" text-anchor="middle" font-family="Liberation Serif,serif" font-style="italic" font-size="18" fill="#151515" stroke="white" stroke-width="3" paint-order="stroke">O</text>
+<text x="258.00" y="546.75" text-anchor="middle" font-family="Liberation Serif,serif" font-style="italic" font-size="18" fill="#151515" stroke="white" stroke-width="3" paint-order="stroke">P</text>
+<text x="149.58" y="280.23" text-anchor="middle" font-family="Liberation Serif,serif" font-style="italic" font-size="18" fill="#151515" stroke="white" stroke-width="3" paint-order="stroke">S</text>
+</svg>
