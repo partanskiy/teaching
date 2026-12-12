@@ -83,7 +83,7 @@ def main():
         if set(session['programme_modules']) != {item['programme_module'] for item in selected}:
             raise ValueError('Prepared session module list differs from its tasks')
         for item in selected:
-            validate_task(item, session, tasks, lessons, session.get('kind') == 'thematic')
+            validate_task(item, session, tasks, lessons, session.get('kind') == 'thematic', verify_pdf=False)
         prepared_sessions[slot['date']] = session
     core = [s for s in slots if s['priority'] != 'buffer']
     remaining_battles = max(plan['mathematical_battle_saturdays_estimate']

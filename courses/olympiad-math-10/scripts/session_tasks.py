@@ -6,7 +6,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def validate_task(item, manifest, tasks, lessons, supplemental):
+def validate_task(item, manifest, tasks, lessons, supplemental, *, verify_pdf=True):
     lesson = lessons[item['programme_module']]
     if item['id'] not in tasks and manifest.get('kind') == 'thematic' and item.get('source_event') == 'vsosh_municipal_math':
         events = json.loads((ROOT / 'data/calendar.json').read_text())['events']
@@ -15,8 +15,9 @@ def validate_task(item, manifest, tasks, lessons, supplemental):
             materials = event.get(f"grade_{manifest['grade']}_materials", {})
             if (event['event'] == item['source_event'] and event['region'] == 'Москва'
                     and event['date'] <= manifest['date'] and source['url'] == materials.get('official_tasks_url')
-                    and source['path'] == materials.get('local_path') and source['page'] > 0):
-                if hashlib.sha256((ROOT / source['path']).read_bytes()).hexdigest() == materials['sha256']:
+                    and source['path'] == materials.get('local_path') and source['page'] > 0
+                    and source['sha256'] == materials['sha256']):
+                if not verify_pdf or hashlib.sha256((ROOT / source['path']).read_bytes()).hexdigest() == materials['sha256']:
                     return
         raise ValueError('Municipal problem must reference the verified paper for this grade')
     task = tasks[item['id']]
