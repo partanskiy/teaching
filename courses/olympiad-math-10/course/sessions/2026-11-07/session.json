@@ -1,0 +1,277 @@
+{
+  "kind": "thematic",
+  "date": "2026-11-07",
+  "title": "Комбинаторные оценки и конструкции. Принцип Дирихле",
+  "grade": 10,
+  "minutes": 90,
+  "programme_modules": [
+    5
+  ],
+  "coverage": "Selected problems introducing bounds, constructions and the pigeonhole principle; does not mark the whole programme module completed",
+  "pace": "Substantive regional and MOSH problems throughout, without a low-difficulty warmup. Work across the handout according to actual progress; no mandatory homework.",
+  "outcome": {
+    "status": "prepared_not_yet_reported_held"
+  },
+  "tasks": [
+    {
+      "number": 1,
+      "id": "MOSH-2014-10.2",
+      "title": "Рубашки двух цветов",
+      "programme_module": 5,
+      "level": "regional_core",
+      "verification": "statement_and_solution_checked",
+      "official_statement": {
+        "document_id": "8b1f20ac803264",
+        "path": "archive/mosh/main/2013-2014/moscow/8b1f20ac803264_77mmo.pdf",
+        "page": 7,
+        "url": "https://mmo.mccme.ru/2014/77mmo.pdf",
+        "role": "shared_statement",
+        "region": "Москва",
+        "bundle_member": null
+      },
+      "official_solution": {
+        "document_id": "8b1f20ac803264",
+        "path": "archive/mosh/main/2013-2014/moscow/8b1f20ac803264_77mmo.pdf",
+        "page": 20,
+        "url": "https://mmo.mccme.ru/2014/77mmo.pdf",
+        "role": "solutions",
+        "region": "Москва",
+        "bundle_member": null
+      }
+    },
+    {
+      "number": 2,
+      "id": "MOSH-2022-10.3",
+      "title": "Узлы шестиугольной сетки",
+      "programme_module": 5,
+      "level": "regional_core",
+      "verification": "statement_and_solution_checked",
+      "official_statement": {
+        "document_id": "3adddc9e2c0c8c",
+        "path": "archive/mosh/main/2021-2022/moscow/3adddc9e2c0c8c_mmo2022-var10.pdf",
+        "page": 1,
+        "url": "https://mmo.mccme.ru/2022/mmo2022-var10.pdf",
+        "role": "tasks",
+        "region": "Москва",
+        "bundle_member": null
+      },
+      "official_solution": {
+        "document_id": "5cd32baf2daa17",
+        "path": "archive/mosh/main/2021-2022/moscow/5cd32baf2daa17_85mmo.pdf",
+        "page": 25,
+        "url": "https://mmo.mccme.ru/2022/85mmo.pdf",
+        "role": "combined",
+        "region": "Москва",
+        "bundle_member": null
+      }
+    },
+    {
+      "number": 3,
+      "id": "R-2011-10.8",
+      "title": "Прямоугольник из палочек",
+      "programme_module": 5,
+      "level": "regional_advanced",
+      "verification": "statement_and_solution_checked",
+      "official_statement": {
+        "document_id": "60fbdeaa08db78",
+        "path": "archive/vsosh/regional/2010-2011/moscow/60fbdeaa08db78_iii-2.pdf",
+        "page": 10,
+        "url": "https://olympiads.mccme.ru/vmo/2011/iii-2.pdf",
+        "role": "combined",
+        "region": "Москва",
+        "bundle_member": null
+      },
+      "official_solution": {
+        "document_id": "60fbdeaa08db78",
+        "path": "archive/vsosh/regional/2010-2011/moscow/60fbdeaa08db78_iii-2.pdf",
+        "page": 11,
+        "url": "https://olympiads.mccme.ru/vmo/2011/iii-2.pdf",
+        "role": "combined",
+        "region": "Москва",
+        "bundle_member": null
+      }
+    },
+    {
+      "number": 4,
+      "id": "MOSH-2023-10.2",
+      "title": "Обгоны в эстафете",
+      "programme_module": 5,
+      "level": "regional_core",
+      "verification": "statement_and_solution_checked",
+      "official_statement": {
+        "document_id": "4b8d9ee4deb508",
+        "path": "archive/mosh/main/2022-2023/moscow/4b8d9ee4deb508_mmo2023-var10.pdf",
+        "page": 1,
+        "url": "https://mmo.mccme.ru/2023/mmo2023-var10.pdf",
+        "role": "tasks",
+        "region": "Москва",
+        "bundle_member": null
+      },
+      "official_solution": {
+        "document_id": "0a5f683b66f8e0",
+        "path": "archive/mosh/main/2022-2023/moscow/0a5f683b66f8e0_10-sol.pdf",
+        "page": 1,
+        "url": "https://mmo.mccme.ru/2023/10-sol.pdf",
+        "role": "solutions",
+        "region": "Москва",
+        "bundle_member": null
+      }
+    },
+    {
+      "number": 5,
+      "id": "R-2017-10.5",
+      "title": "Рациональные произведения",
+      "programme_module": 5,
+      "level": "regional_core",
+      "verification": "statement_and_solution_checked",
+      "official_statement": {
+        "document_id": "84f55674260a16",
+        "path": "archive/vsosh/regional/2016-2017/moscow/84f55674260a16_iii-day2.pdf",
+        "page": 2,
+        "url": "https://olympiads.mccme.ru/vmo/2017/iii-day2.pdf",
+        "role": "tasks",
+        "region": "Москва",
+        "bundle_member": null
+      },
+      "official_solution": {
+        "document_id": "981ec51d762120",
+        "path": "archive/vsosh/regional/2016-2017/moscow/981ec51d762120_iii-2.pdf",
+        "page": 5,
+        "url": "https://olympiads.mccme.ru/vmo/2017/iii-2.pdf",
+        "role": "combined",
+        "region": "Москва",
+        "bundle_member": null
+      }
+    },
+    {
+      "number": 6,
+      "id": "R-2018-10.8",
+      "title": "Гепарды на доске",
+      "programme_module": 5,
+      "level": "regional_core",
+      "verification": "statement_and_solution_checked",
+      "official_statement": {
+        "document_id": "aae8f652a0d229",
+        "path": "archive/vsosh/regional/2017-2018/moscow/aae8f652a0d229_iii-day2.pdf",
+        "page": 2,
+        "url": "https://olympiads.mccme.ru/vmo/2018/iii-day2.pdf",
+        "role": "tasks",
+        "region": "Москва",
+        "bundle_member": null
+      },
+      "official_solution": {
+        "document_id": "b2f286a2066355",
+        "path": "archive/vsosh/regional/2017-2018/moscow/b2f286a2066355_iii-2.pdf",
+        "page": 11,
+        "url": "https://olympiads.mccme.ru/vmo/2018/iii-2.pdf",
+        "role": "combined",
+        "region": "Москва",
+        "bundle_member": null
+      }
+    },
+    {
+      "number": 7,
+      "id": "MOSH-2018-10.2",
+      "title": "Сдвигающееся окно",
+      "programme_module": 5,
+      "level": "regional_core",
+      "verification": "statement_and_solution_checked",
+      "official_statement": {
+        "document_id": "824ddd95b013f4",
+        "path": "archive/mosh/main/2017-2018/moscow/824ddd95b013f4_81mmo.pdf",
+        "page": 8,
+        "url": "https://mmo.mccme.ru/2018/81mmo.pdf",
+        "role": "combined",
+        "region": "Москва",
+        "bundle_member": null
+      },
+      "official_solution": {
+        "document_id": "824ddd95b013f4",
+        "path": "archive/mosh/main/2017-2018/moscow/824ddd95b013f4_81mmo.pdf",
+        "page": 32,
+        "url": "https://mmo.mccme.ru/2018/81mmo.pdf",
+        "role": "solutions",
+        "region": "Москва",
+        "bundle_member": null
+      }
+    },
+    {
+      "number": 8,
+      "id": "R-2023-10.3",
+      "title": "Общий участник олимпиад",
+      "programme_module": 5,
+      "level": "regional_advanced",
+      "verification": "statement_and_solution_checked",
+      "official_statement": {
+        "document_id": "494b34508ef0c4",
+        "path": "archive/vsosh/regional/2022-2023/sverdlovsk/494b34508ef0c4_usloviya-i-tur-10-klass.pdf",
+        "page": 1,
+        "url": "https://zsfond.ru/wp-content/uploads/2023/02/usloviya-i-tur-10-klass.pdf",
+        "role": "tasks",
+        "region": "Свердловская область",
+        "bundle_member": null
+      },
+      "official_solution": {
+        "document_id": "1891ffad846647",
+        "path": "archive/vsosh/regional/2022-2023/sverdlovsk/1891ffad846647_resheniya-i-tur-10-klass.pdf",
+        "page": 2,
+        "url": "https://zsfond.ru/wp-content/uploads/2023/02/resheniya-i-tur-10-klass.pdf",
+        "role": "solutions",
+        "region": "Свердловская область",
+        "bundle_member": null
+      }
+    },
+    {
+      "number": 9,
+      "id": "R-2016-10.4",
+      "title": "Разноцветные соседства",
+      "programme_module": 5,
+      "level": "regional_advanced",
+      "verification": "statement_and_solution_checked",
+      "official_statement": {
+        "document_id": "1d3cf4382aa4fa",
+        "path": "archive/vsosh/regional/2015-2016/moscow/1d3cf4382aa4fa_iii-day1.pdf",
+        "page": 2,
+        "url": "https://olympiads.mccme.ru/vmo/2016/iii-day1.pdf",
+        "role": "tasks",
+        "region": "Москва",
+        "bundle_member": null
+      },
+      "official_solution": {
+        "document_id": "2bb297ce02ce60",
+        "path": "archive/vsosh/regional/2015-2016/moscow/2bb297ce02ce60_iii-1.pdf",
+        "page": 10,
+        "url": "https://olympiads.mccme.ru/vmo/2016/iii-1.pdf",
+        "role": "combined",
+        "region": "Москва",
+        "bundle_member": null
+      }
+    },
+    {
+      "number": 10,
+      "id": "R-2025-10.10",
+      "title": "Равные площади на параболе",
+      "programme_module": 5,
+      "level": "regional_advanced",
+      "verification": "statement_and_solution_checked",
+      "official_statement": {
+        "document_id": "e87595d1af6bf7",
+        "path": "archive/vsosh/regional/2024-2025/sverdlovsk/e87595d1af6bf7_usloviya-2-den-9-11-klass.pdf",
+        "page": 2,
+        "url": "https://zsfond.ru/wp-content/uploads/2025/02/usloviya-2-den-9-11-klass.pdf",
+        "role": "tasks",
+        "region": "Свердловская область",
+        "bundle_member": null
+      },
+      "official_solution": {
+        "document_id": "cf7fe34b6e6b42",
+        "path": "archive/vsosh/regional/2024-2025/moscow/cf7fe34b6e6b42_iii-2.pdf",
+        "page": 15,
+        "url": "https://olympiads.mccme.ru/vmo/2025/iii-2.pdf",
+        "role": "combined",
+        "region": "Москва",
+        "bundle_member": null
+      }
+    }
+  ]
+}

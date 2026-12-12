@@ -1,0 +1,304 @@
+{
+  "kind": "thematic",
+  "date": "2026-12-05",
+  "title": "Графы, контрпримеры и двойной подсчёт",
+  "grade": 10,
+  "minutes": 90,
+  "programme_modules": [
+    9,
+    10
+  ],
+  "coverage": "Selected graph and counting problems from modules 9 and 10. The selection does not mark either module completed.",
+  "pace": "All ten problems are available from the start, with independent work, hints on request and discussion in class.",
+  "outcome": {
+    "status": "held",
+    "reported_on": "2026-12-12",
+    "solved_numbers": [
+      1,
+      2,
+      5,
+      7
+    ],
+    "remaining_numbers": [
+      3,
+      4,
+      6,
+      8,
+      9,
+      10
+    ],
+    "individual_vs_class_solutions": "Not specified by the teacher"
+  },
+  "tasks": [
+    {
+      "number": 1,
+      "id": "R-2025-10.2",
+      "title": "Авиалинии",
+      "source_label": "ВсОШ, региональный этап, 2025, 10.2",
+      "programme_module": 9,
+      "level": "regional_core",
+      "verification": "statement_and_solution_checked",
+      "official_statement": {
+        "document_id": "81517167987d67",
+        "path": "archive/vsosh/regional/2024-2025/sverdlovsk/81517167987d67_usloviya-1-den-9-11-klass.pdf",
+        "page": 2,
+        "url": "https://zsfond.ru/wp-content/uploads/2025/02/usloviya-1-den-9-11-klass.pdf",
+        "role": "tasks",
+        "region": "Свердловская область",
+        "bundle_member": null
+      },
+      "official_solution": {
+        "document_id": "0a18542fbdc079",
+        "path": "archive/vsosh/regional/2024-2025/moscow/0a18542fbdc079_iii-1.pdf",
+        "page": 13,
+        "url": "https://olympiads.mccme.ru/vmo/2025/iii-1.pdf",
+        "role": "combined",
+        "region": "Москва",
+        "bundle_member": null
+      }
+    },
+    {
+      "number": 2,
+      "id": "MOSH-2020-10.2",
+      "title": "Кинофестиваль",
+      "source_label": "МОШ, 2020, 10.2",
+      "programme_module": 10,
+      "level": "regional_core",
+      "verification": "statement_and_solution_checked",
+      "official_statement": {
+        "document_id": "eb2a3398d4db43",
+        "path": "archive/mosh/main/2019-2020/moscow/eb2a3398d4db43_mmo2020-var10.pdf",
+        "page": 1,
+        "url": "https://mmo.mccme.ru/2020/mmo2020-var10.pdf",
+        "role": "tasks",
+        "region": "Москва",
+        "bundle_member": null
+      },
+      "official_solution": {
+        "document_id": "75c8d10d13861f",
+        "path": "archive/mosh/main/2019-2020/moscow/75c8d10d13861f_83mmo.pdf",
+        "page": 31,
+        "url": "https://mmo.mccme.ru/2020/83mmo.pdf",
+        "role": "solutions",
+        "region": "Москва",
+        "bundle_member": null
+      }
+    },
+    {
+      "number": 3,
+      "id": "R-2014-10.8",
+      "title": "Фишки на доске",
+      "source_label": "ВсОШ, региональный этап, 2014, 10.8",
+      "programme_module": 9,
+      "level": "regional_advanced",
+      "verification": "statement_and_solution_checked",
+      "official_statement": {
+        "document_id": "f4c5dfd23f4f3f",
+        "path": "archive/vsosh/regional/2013-2014/moscow/f4c5dfd23f4f3f_iii-day2.pdf",
+        "page": 2,
+        "url": "https://olympiads.mccme.ru/vmo/2014/iii-day2.pdf",
+        "role": "tasks",
+        "region": "Москва",
+        "bundle_member": null
+      },
+      "official_solution": {
+        "document_id": "f63fae05373ec5",
+        "path": "archive/vsosh/regional/2013-2014/moscow/f63fae05373ec5_iii-2.pdf",
+        "page": 11,
+        "url": "https://olympiads.mccme.ru/vmo/2014/iii-2.pdf",
+        "role": "combined",
+        "region": "Москва",
+        "bundle_member": null
+      }
+    },
+    {
+      "number": 4,
+      "id": "R-2024-10.10",
+      "title": "Рыцари и лжецы",
+      "source_label": "ВсОШ, региональный этап, 2024, 10.10",
+      "programme_module": 10,
+      "level": "regional_advanced",
+      "verification": "statement_and_solution_checked",
+      "official_statement": {
+        "document_id": "923f8a25e377eb",
+        "path": "archive/vsosh/regional/2023-2024/sverdlovsk/923f8a25e377eb_10-klass-zadanie-2-tur.pdf",
+        "page": 1,
+        "url": "https://zsfond.ru/wp-content/uploads/2024/02/10-klass-zadanie-2-tur.pdf",
+        "role": "tasks",
+        "region": "Свердловская область",
+        "bundle_member": null
+      },
+      "official_solution": {
+        "document_id": "4135ee13e271a9",
+        "path": "archive/vsosh/regional/2023-2024/moscow/4135ee13e271a9_iii-2.pdf",
+        "page": 16,
+        "url": "https://olympiads.mccme.ru/vmo/2024/iii-2.pdf",
+        "role": "combined",
+        "region": "Москва",
+        "bundle_member": null
+      }
+    },
+    {
+      "number": 5,
+      "id": "R-2015-10.2",
+      "title": "Числа в вершинах многоугольника",
+      "source_label": "ВсОШ, региональный этап, 2015, 10.2",
+      "programme_module": 9,
+      "level": "regional_core",
+      "verification": "statement_and_solution_checked",
+      "official_statement": {
+        "document_id": "dfd286357b017d",
+        "path": "archive/vsosh/regional/2014-2015/moscow/dfd286357b017d_iii-day1.pdf",
+        "page": 2,
+        "url": "https://olympiads.mccme.ru/vmo/2015/iii-day1.pdf",
+        "role": "tasks",
+        "region": "Москва",
+        "bundle_member": null
+      },
+      "official_solution": {
+        "document_id": "54bc8e83586260",
+        "path": "archive/vsosh/regional/2014-2015/moscow/54bc8e83586260_iii-1.pdf",
+        "page": 10,
+        "url": "https://olympiads.mccme.ru/vmo/2015/iii-1.pdf",
+        "role": "combined",
+        "region": "Москва",
+        "bundle_member": null
+      }
+    },
+    {
+      "number": 6,
+      "id": "MOSH-2015-10.2",
+      "title": "Футбольный турнир",
+      "source_label": "МОШ, 2015, 10.2",
+      "programme_module": 10,
+      "level": "regional_core",
+      "verification": "statement_and_solution_checked",
+      "official_statement": {
+        "document_id": "6923eaeb74e728",
+        "path": "archive/mosh/main/2014-2015/moscow/6923eaeb74e728_78mmo.pdf",
+        "page": 7,
+        "url": "https://mmo.mccme.ru/2015/78mmo.pdf",
+        "role": "combined",
+        "region": "Москва",
+        "bundle_member": null
+      },
+      "official_solution": {
+        "document_id": "6923eaeb74e728",
+        "path": "archive/mosh/main/2014-2015/moscow/6923eaeb74e728_78mmo.pdf",
+        "page": 22,
+        "url": "https://mmo.mccme.ru/2015/78mmo.pdf",
+        "role": "solutions",
+        "region": "Москва",
+        "bundle_member": null
+      }
+    },
+    {
+      "number": 7,
+      "id": "R-2016-10.7",
+      "title": "Хорошие пары в хороводе",
+      "source_label": "ВсОШ, региональный этап, 2016, 10.7",
+      "programme_module": 10,
+      "level": "regional_advanced",
+      "verification": "statement_and_solution_checked",
+      "official_statement": {
+        "document_id": "6a26b3e08e8c14",
+        "path": "archive/vsosh/regional/2015-2016/moscow/6a26b3e08e8c14_iii-day2.pdf",
+        "page": 2,
+        "url": "https://olympiads.mccme.ru/vmo/2016/iii-day2.pdf",
+        "role": "tasks",
+        "region": "Москва",
+        "bundle_member": null
+      },
+      "official_solution": {
+        "document_id": "87ed119a51dc8e",
+        "path": "archive/vsosh/regional/2015-2016/moscow/87ed119a51dc8e_iii-2.pdf",
+        "page": 5,
+        "url": "https://olympiads.mccme.ru/vmo/2016/iii-2.pdf",
+        "role": "combined",
+        "region": "Москва",
+        "bundle_member": null
+      }
+    },
+    {
+      "number": 8,
+      "id": "MOSH-2014-10.4",
+      "title": "Числа на стрелках",
+      "source_label": "МОШ, 2014, 10.4",
+      "programme_module": 9,
+      "level": "regional_advanced",
+      "verification": "statement_and_solution_checked",
+      "official_statement": {
+        "document_id": "8b1f20ac803264",
+        "path": "archive/mosh/main/2013-2014/moscow/8b1f20ac803264_77mmo.pdf",
+        "page": 8,
+        "url": "https://mmo.mccme.ru/2014/77mmo.pdf",
+        "role": "combined",
+        "region": "Москва",
+        "bundle_member": null
+      },
+      "official_solution": {
+        "document_id": "8b1f20ac803264",
+        "path": "archive/mosh/main/2013-2014/moscow/8b1f20ac803264_77mmo.pdf",
+        "page": 26,
+        "url": "https://mmo.mccme.ru/2014/77mmo.pdf",
+        "role": "solutions",
+        "region": "Москва",
+        "bundle_member": null
+      }
+    },
+    {
+      "number": 9,
+      "id": "R-2023-10.9",
+      "title": "Разноцветные столбы",
+      "source_label": "ВсОШ, региональный этап, 2023, 10.9",
+      "programme_module": 10,
+      "level": "regional_advanced",
+      "verification": "statement_and_solution_checked",
+      "official_statement": {
+        "document_id": "c5e52df2c6218d",
+        "path": "archive/vsosh/regional/2022-2023/sverdlovsk/c5e52df2c6218d_usloviya-ii-tur-10-klass.pdf",
+        "page": 1,
+        "url": "https://zsfond.ru/wp-content/uploads/2023/02/usloviya-ii-tur-10-klass.pdf",
+        "role": "tasks",
+        "region": "Свердловская область",
+        "bundle_member": null
+      },
+      "official_solution": {
+        "document_id": "c6523f49efe3fa",
+        "path": "archive/vsosh/regional/2022-2023/sverdlovsk/c6523f49efe3fa_resheniya-ii-tur-10-klass.pdf",
+        "page": 3,
+        "url": "https://zsfond.ru/wp-content/uploads/2023/02/resheniya-ii-tur-10-klass.pdf",
+        "role": "solutions",
+        "region": "Свердловская область",
+        "bundle_member": null
+      }
+    },
+    {
+      "number": 10,
+      "id": "MOSH-2017-10.6",
+      "title": "36 банд",
+      "source_label": "МОШ, 2017, 10.6",
+      "programme_module": 9,
+      "level": "regional_advanced",
+      "verification": "statement_and_solution_checked",
+      "official_statement": {
+        "document_id": "7b31306712e89c",
+        "path": "archive/mosh/main/2016-2017/moscow/7b31306712e89c_80mmo.pdf",
+        "page": 8,
+        "url": "https://mmo.mccme.ru/2017/80mmo.pdf",
+        "role": "combined",
+        "region": "Москва",
+        "bundle_member": null
+      },
+      "official_solution": {
+        "document_id": "7b31306712e89c",
+        "path": "archive/mosh/main/2016-2017/moscow/7b31306712e89c_80mmo.pdf",
+        "page": 27,
+        "url": "https://mmo.mccme.ru/2017/80mmo.pdf",
+        "role": "solutions",
+        "region": "Москва",
+        "bundle_member": null
+      }
+    }
+  ]
+}
