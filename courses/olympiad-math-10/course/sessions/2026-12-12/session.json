@@ -1,0 +1,257 @@
+{
+  "kind": "thematic",
+  "date": "2026-12-12",
+  "title": "Подобие и степень точки",
+  "grade": 10,
+  "minutes": 90,
+  "programme_modules": [
+    4,
+    8
+  ],
+  "outcome": {
+    "status": "prepared_not_yet_reported_held"
+  },
+  "tasks": [
+    {
+      "number": 1,
+      "id": "M-2026-2027-moscow-10.7-v1",
+      "title": "Две окружности и две касательные",
+      "programme_module": 8,
+      "source_label": "ВсОШ, Москва, МЭ, 2026, 7.1",
+      "official_statement": {
+        "path": "archive/vsosh/municipal/2026-2027/moscow/21b18763f4a214_tasks-math-10-mun-msk-26-27.pdf",
+        "page": 13,
+        "url": "https://vos.olimpiada.ru/upload/files/Arhive_tasks/2026-27/mun/math/tasks-math-10-mun-msk-26-27.pdf",
+        "sha256": "21b18763f4a214e6fc34d446cf6b69ba2025b9c41967dc25e3273af5c076fa44"
+      },
+      "solution_credit": "Разбор преподавателя",
+      "official_solution": null,
+      "source_event": "vsosh_municipal_math"
+    },
+    {
+      "number": 2,
+      "id": "R-2014-10.6",
+      "title": "Два диаметра",
+      "programme_module": 4,
+      "source_label": "ВсОШ, РЭ, 2014, 10.6",
+      "official_statement": {
+        "document_id": "f4c5dfd23f4f3f",
+        "path": "archive/vsosh/regional/2013-2014/moscow/f4c5dfd23f4f3f_iii-day2.pdf",
+        "page": 2,
+        "url": "https://olympiads.mccme.ru/vmo/2014/iii-day2.pdf",
+        "role": "tasks",
+        "region": "Москва",
+        "bundle_member": null
+      },
+      "official_solution": {
+        "document_id": "f63fae05373ec5",
+        "path": "archive/vsosh/regional/2013-2014/moscow/f63fae05373ec5_iii-2.pdf",
+        "page": 9,
+        "url": "https://olympiads.mccme.ru/vmo/2014/iii-2.pdf",
+        "role": "combined",
+        "region": "Москва",
+        "bundle_member": null
+      }
+    },
+    {
+      "number": 3,
+      "id": "MOSH-2014-10.3",
+      "title": "Две середины и секущая",
+      "programme_module": 8,
+      "source_label": "МОШ, 2014, 10.3",
+      "official_statement": {
+        "document_id": "8b1f20ac803264",
+        "path": "archive/mosh/main/2013-2014/moscow/8b1f20ac803264_77mmo.pdf",
+        "page": 8,
+        "url": "https://mmo.mccme.ru/2014/77mmo.pdf",
+        "role": "combined",
+        "region": "Москва",
+        "bundle_member": null
+      },
+      "official_solution": {
+        "document_id": "8b1f20ac803264",
+        "path": "archive/mosh/main/2013-2014/moscow/8b1f20ac803264_77mmo.pdf",
+        "page": 25,
+        "url": "https://mmo.mccme.ru/2014/77mmo.pdf",
+        "role": "solutions",
+        "region": "Москва",
+        "bundle_member": null
+      }
+    },
+    {
+      "number": 4,
+      "id": "R-2016-10.6",
+      "title": "Вторая касательная в трапеции",
+      "programme_module": 4,
+      "source_label": "ВсОШ, РЭ, 2016, 10.6",
+      "official_statement": {
+        "document_id": "6a26b3e08e8c14",
+        "path": "archive/vsosh/regional/2015-2016/moscow/6a26b3e08e8c14_iii-day2.pdf",
+        "page": 2,
+        "url": "https://olympiads.mccme.ru/vmo/2016/iii-day2.pdf",
+        "role": "tasks",
+        "region": "Москва",
+        "bundle_member": null
+      },
+      "official_solution": {
+        "document_id": "87ed119a51dc8e",
+        "path": "archive/vsosh/regional/2015-2016/moscow/87ed119a51dc8e_iii-2.pdf",
+        "page": 5,
+        "url": "https://olympiads.mccme.ru/vmo/2016/iii-2.pdf",
+        "role": "combined",
+        "region": "Москва",
+        "bundle_member": null
+      }
+    },
+    {
+      "number": 5,
+      "id": "MOSH-2017-10.3",
+      "title": "Половина площади",
+      "programme_module": 8,
+      "source_label": "МОШ, 2017, 10.3",
+      "official_statement": {
+        "document_id": "7b31306712e89c",
+        "path": "archive/mosh/main/2016-2017/moscow/7b31306712e89c_80mmo.pdf",
+        "page": 7,
+        "url": "https://mmo.mccme.ru/2017/80mmo.pdf",
+        "role": "combined",
+        "region": "Москва",
+        "bundle_member": null
+      },
+      "official_solution": {
+        "document_id": "7b31306712e89c",
+        "path": "archive/mosh/main/2016-2017/moscow/7b31306712e89c_80mmo.pdf",
+        "page": 24,
+        "url": "https://mmo.mccme.ru/2017/80mmo.pdf",
+        "role": "solutions",
+        "region": "Москва",
+        "bundle_member": null
+      }
+    },
+    {
+      "number": 6,
+      "id": "R-2010-10.6",
+      "title": "Две ломаные",
+      "programme_module": 8,
+      "source_label": "ВсОШ, РЭ, 2010, 10.6",
+      "official_statement": {
+        "document_id": "81b37e6f718fc3",
+        "path": "archive/vsosh/regional/2009-2010/moscow/81b37e6f718fc3_2.pdf",
+        "page": 2,
+        "url": "https://olympiads.mccme.ru/vmo/2010/2.pdf",
+        "role": "tasks",
+        "region": "Москва",
+        "bundle_member": null
+      },
+      "official_solution": {
+        "document_id": "7c8f27f858d63a",
+        "path": "archive/vsosh/regional/2009-2010/moscow/7c8f27f858d63a_resh2.pdf",
+        "page": 3,
+        "url": "https://olympiads.mccme.ru/vmo/2010/resh2.pdf",
+        "role": "combined",
+        "region": "Москва",
+        "bundle_member": null
+      }
+    },
+    {
+      "number": 7,
+      "id": "R-2025-10.7",
+      "title": "Касание на средней линии",
+      "programme_module": 4,
+      "source_label": "ВсОШ, РЭ, 2025, 10.7",
+      "official_statement": {
+        "document_id": "e87595d1af6bf7",
+        "path": "archive/vsosh/regional/2024-2025/sverdlovsk/e87595d1af6bf7_usloviya-2-den-9-11-klass.pdf",
+        "page": 2,
+        "url": "https://zsfond.ru/wp-content/uploads/2025/02/usloviya-2-den-9-11-klass.pdf",
+        "role": "tasks",
+        "region": "Свердловская область",
+        "bundle_member": null
+      },
+      "official_solution": {
+        "document_id": "cf7fe34b6e6b42",
+        "path": "archive/vsosh/regional/2024-2025/moscow/cf7fe34b6e6b42_iii-2.pdf",
+        "page": 10,
+        "url": "https://olympiads.mccme.ru/vmo/2025/iii-2.pdf",
+        "role": "combined",
+        "region": "Москва",
+        "bundle_member": null
+      }
+    },
+    {
+      "number": 8,
+      "id": "R-2024-10.8",
+      "title": "Четыре середины",
+      "programme_module": 8,
+      "source_label": "ВсОШ, РЭ, 2024, 10.8",
+      "official_statement": {
+        "document_id": "923f8a25e377eb",
+        "path": "archive/vsosh/regional/2023-2024/sverdlovsk/923f8a25e377eb_10-klass-zadanie-2-tur.pdf",
+        "page": 1,
+        "url": "https://zsfond.ru/wp-content/uploads/2024/02/10-klass-zadanie-2-tur.pdf",
+        "role": "tasks",
+        "region": "Свердловская область",
+        "bundle_member": null
+      },
+      "official_solution": {
+        "document_id": "2c6ba3b8f12b0a",
+        "path": "archive/vsosh/regional/2023-2024/sverdlovsk/2c6ba3b8f12b0a_9-11-reshenie-2-tur.pdf",
+        "page": 12,
+        "url": "https://zsfond.ru/wp-content/uploads/2024/02/9-11-reshenie-2-tur.pdf",
+        "role": "solutions",
+        "region": "Свердловская область",
+        "bundle_member": null
+      }
+    },
+    {
+      "number": 9,
+      "id": "R-2012-10.8",
+      "title": "Диаметр в прямоугольной трапеции",
+      "programme_module": 8,
+      "source_label": "ВсОШ, РЭ, 2012, 10.8",
+      "official_statement": {
+        "document_id": "0b788b9b3656b7",
+        "path": "archive/vsosh/regional/2011-2012/moscow/0b788b9b3656b7_iii-day2.pdf",
+        "page": 2,
+        "url": "https://olympiads.mccme.ru/vmo/2012/iii-day2.pdf",
+        "role": "tasks",
+        "region": "Москва",
+        "bundle_member": null
+      },
+      "official_solution": {
+        "document_id": "ca7c31756fdaa9",
+        "path": "archive/vsosh/regional/2011-2012/moscow/ca7c31756fdaa9_iii-2.pdf",
+        "page": 5,
+        "url": "https://olympiads.mccme.ru/vmo/2012/iii-2.pdf",
+        "role": "combined",
+        "region": "Москва",
+        "bundle_member": null
+      }
+    },
+    {
+      "number": 10,
+      "id": "R-2023-10.5",
+      "title": "Серединный перпендикуляр к HD",
+      "programme_module": 8,
+      "source_label": "ВсОШ, РЭ, 2023, 10.5",
+      "official_statement": {
+        "document_id": "494b34508ef0c4",
+        "path": "archive/vsosh/regional/2022-2023/sverdlovsk/494b34508ef0c4_usloviya-i-tur-10-klass.pdf",
+        "page": 1,
+        "url": "https://zsfond.ru/wp-content/uploads/2023/02/usloviya-i-tur-10-klass.pdf",
+        "role": "tasks",
+        "region": "Свердловская область",
+        "bundle_member": null
+      },
+      "official_solution": {
+        "document_id": "1891ffad846647",
+        "path": "archive/vsosh/regional/2022-2023/sverdlovsk/1891ffad846647_resheniya-i-tur-10-klass.pdf",
+        "page": 4,
+        "url": "https://zsfond.ru/wp-content/uploads/2023/02/resheniya-i-tur-10-klass.pdf",
+        "role": "solutions",
+        "region": "Свердловская область",
+        "bundle_member": null
+      }
+    }
+  ]
+}

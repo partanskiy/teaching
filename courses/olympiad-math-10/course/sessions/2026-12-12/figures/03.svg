@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="438.13" viewBox="0 0 500 438.13">
+<circle cx="219.06" cy="219.06" r="196.06" fill="none" stroke="#80878c" stroke-width="1.65"/>
+<polyline points="64.30,339.43 167.48,29.91 477.00,339.43 64.30,339.43" fill="none" stroke="#252525" stroke-width="1.7"/>
+<polyline points="167.48,29.91 373.83,339.43" fill="none" stroke="#252525" stroke-width="1.7"/>
+<polyline points="167.48,29.91 270.65,339.43" fill="none" stroke="#245778" stroke-width="1.7"/>
+<polyline points="270.65,339.43 408.22,270.65" fill="none" stroke="#245778" stroke-width="1.7"/>
+<polyline points="408.22,270.65 373.83,339.43" fill="none" stroke="#245778" stroke-width="1.7"/>
+<circle cx="64.30" cy="339.43" r="2.5" fill="#202020"/>
+<circle cx="167.48" cy="29.91" r="2.5" fill="#202020"/>
+<circle cx="477.00" cy="339.43" r="2.5" fill="#202020"/>
+<circle cx="270.65" cy="339.43" r="2.5" fill="#202020"/>
+<circle cx="373.83" cy="339.43" r="2.5" fill="#202020"/>
+<circle cx="408.22" cy="270.65" r="2.5" fill="#202020"/>
+<text x="56.30" y="351.43" text-anchor="middle" font-family="Liberation Serif,serif" font-style="italic" font-size="18" fill="#151515" stroke="white" stroke-width="3" paint-order="stroke">A</text>
+<text x="167.48" y="21.91" text-anchor="middle" font-family="Liberation Serif,serif" font-style="italic" font-size="18" fill="#151515" stroke="white" stroke-width="3" paint-order="stroke">B</text>
+<text x="486.00" y="351.43" text-anchor="middle" font-family="Liberation Serif,serif" font-style="italic" font-size="18" fill="#151515" stroke="white" stroke-width="3" paint-order="stroke">C</text>
+<text x="270.65" y="356.43" text-anchor="middle" font-family="Liberation Serif,serif" font-style="italic" font-size="18" fill="#151515" stroke="white" stroke-width="3" paint-order="stroke">M</text>
+<text x="376.83" y="356.43" text-anchor="middle" font-family="Liberation Serif,serif" font-style="italic" font-size="18" fill="#151515" stroke="white" stroke-width="3" paint-order="stroke">P</text>
+<text x="418.22" y="272.65" text-anchor="middle" font-family="Liberation Serif,serif" font-style="italic" font-size="18" fill="#151515" stroke="white" stroke-width="3" paint-order="stroke">Q</text>
+</svg>
