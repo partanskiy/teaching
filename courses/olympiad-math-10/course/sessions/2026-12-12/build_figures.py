@@ -77,6 +77,7 @@ rings = [(O,abs(P-O)),(I,abs(Q-I))]
 labels = dict(P=(-11,-5),B=(9,-6),Q=(12,-4),A=(4,18),O=(-10,12))
 lengths = [(0.5*(P+B),'31',0,20),(0.5*(B+Q),'25',0,20)]
 draw(1,main_points,paths('PCQ PQ CA PA','AQ QO'),rings,labels,lengths)
+draw(1,main_points,paths('PCQ PQ CA PA','AQ OA OB'),rings,labels,lengths,suffix='-extra')
 small_labels = dict(P=(-16,-5),B=(13,-8),Q=(18,-4),A=(4,28),O=(-17,13),C=(0,-5))
 draw(1,main_points,paths('PCQ PQ CA PA'),rings,small_labels,
      [(0.5*(P+B),'31',0,29),(0.5*(B+Q),'25',0,29)],font=34,suffix='-student')
@@ -90,9 +91,15 @@ O=0j; A=-.72+sqrt(1-.72**2)*1j; B=-.60-.80j; C=.60-.80j
 P=meet(B,B+1j*B,C,C+1j*C); S=foot(O,A,P)
 draw(2,dict(A=A,B=B,C=C,O=O,P=P,S=S),paths('ABCA BPC','AP OS OB OC'),[(O,1),((O+P)/2,abs(P)/2),((A+O)/2,abs(A)/2)],dict(B=(-10,12),C=(10,12),S=(-8,-4),P=(8,13),O=(11,-3)))
 
+V=(A+P)/2; U=(O+A)/2; W=(O+P)/2
+draw(2,dict(A=A,P=P,O=O,S=S,V=V,U=U,W=W),paths('OA OP AP','OS UW'),[(U,abs(A-O)/2),(W,abs(P-O)/2)],dict(A=(-9,-6),P=(7,16),S=(-12,-4),V=(9,13),U=(11,-4),W=(11,7)),suffix='-extra')
+
 # 3. The second point on CB satisfies CQ * CB = CM squared.
 A=0j; C=4+0j; M=2+0j; P=3+0j; B=1+3j; Q=C+4/(B-C).conjugate()
 draw(3,dict(A=A,B=B,C=C,M=M,P=P,Q=Q),paths('ABCA BP','BM MQ QP'),[(center(A,B,P),abs(A-center(A,B,P)))],dict(A=(-8,12),M=(0,17),P=(3,17),C=(9,12),Q=(10,2)))
+
+X=C+2*(Q-C)
+draw(3,dict(A=A,B=B,C=C,M=M,P=P,Q=Q,X=X),paths('ABCA BM QP','AX XM MQ'),[(center(A,B,P),abs(A-center(A,B,P))),(center(A,B,M),abs(A-center(A,B,M)))],dict(A=(-9,13),M=(0,17),P=(3,17),C=(10,12),Q=(12,6),X=(12,-1)),suffix='-extra')
 
 # 4. Use a unit circle and two symmetric tangent lines.
 I=0j; A=-2-1j; D=2-1j
@@ -100,6 +107,10 @@ I=0j; A=-2-1j; D=2-1j
 B=A+(3+4j)*.55; C=-B.conjugate()
 J=center(B,I,C); E=2*foot(J,A,B)-B
 draw(4,dict(A=A,B=B,C=C,D=D,I=I,E=E),paths('ABCDA IB IC','CE'),[(I,1),(J,abs(I-J))],dict(A=(-5,16),D=(5,16),B=(-8,-4),C=(8,-4),I=(11,0),E=(-10,5)))
+
+T=foot(I,A,B); U=foot(I,C,E)
+assert abs(abs(I-T)-abs(I-U)) < 1e-8
+draw(4,dict(A=A,B=B,C=C,D=D,I=I,E=E,T=T,U=U),paths('ABCDA EB EC IB IC','EI IT IU'),[(I,1),(J,abs(I-J))],dict(A=(-5,16),D=(5,16),B=(-8,-6),C=(9,-4),I=(12,7),E=(-10,0),T=(-13,5),U=(0,-9)),suffix='-extra')
 
 # 5. Pick angle B=45 degrees so EF actually bisects the area.
 B=0j; A=4.8+0j; C=4*exp(1j*pi/4)
@@ -118,15 +129,29 @@ A=0j; B=4j; C=5+4j; D=8+0j; M=(A+B)/2; N=(C+D)/2; E=N-abs(C-D)/2
 J=center(A,B,E)
 draw(7,dict(A=A,B=B,C=C,D=D,M=M,N=N,E=E),paths('ABCDA CE ED','MN'),[(J,abs(A-J)),(N,abs(C-N))],dict(A=(-6,14),B=(-6,-5),C=(4,-9),D=(8,13),M=(-11,3),N=(9,-5),E=(-6,17)))
 
+U=foot(E,A,D); V=foot(E,B,C); T=foot(E,C,D); r=abs(E-U)
+def inverse(z):
+    return E+r*r/(z-E).conjugate()
+X,Y,F,G=map(inverse,(A,B,C,D))
+assert abs(F-(V+T)/2)<1e-8 and abs(G-(U+T)/2)<1e-8
+draw(7,dict(A=A,B=B,C=C,D=D,E=E,U=U,V=V,T=T,X=X,Y=Y,F=F,G=G),paths('ABCDA UV VT TU','XY FG'),[(E,r)],dict(A=(-8,13),B=(-8,-6),C=(7,-6),D=(8,13),E=(-9,8),U=(-4,17),V=(0,-8),T=(12,6),X=(-12,10),Y=(-12,-4),F=(8,-6),G=(10,11)),suffix='-extra')
+
 # 8. Right angles at A and C, with projections of B and D at one and two thirds.
 A=0j; C=3+0j; B=1+2j; D=2-1j
 K=(A+B)/2; L=(B+C)/2; M=(C+D)/2; N=(D+A)/2
 draw(8,dict(A=A,B=B,C=C,D=D,K=K,L=L,M=M,N=N),paths('ABCDA AC','KL LD BN NM'),[((D+K)/2,abs(D-K)/2),((B+M)/2,abs(B-M)/2)],dict(A=(-12,3),B=(-6,-8),C=(11,4),D=(1,17),K=(-12,1),L=(11,-4),N=(-12,6),M=(9,11)))
 
+O=(B+D)/2; T=(A+C)/2
+assert abs((D-L)+(B-N)-(O-T))<1e-8
+draw(8,dict(A=A,B=B,C=C,D=D,K=K,L=L,M=M,N=N,O=O,T=T),paths('ABCDA AC BD KL NM','LD NB TO'),[(O,abs(O-B))],dict(A=(-10,2),B=(-5,-7),C=(11,4),D=(1,16),K=(-10,0),L=(9,-4),N=(-10,7),M=(9,12),O=(10,-2),T=(7,17)),suffix='-extra')
+
 # 9. The two perpendiculars define the opposite end of diameter OS.
 A=-5+0j; D=0j; C=3j; B=-3+3j; O=meet(A,C,B,D)
 S=meet(C,C+1j*(A-C),D,D+1j*(B-D))
 draw(9,dict(A=A,B=B,C=C,D=D,O=O,S=S),paths('ABCDA AC BD','SC SD SA SB'),[((O+S)/2,abs(O-S)/2)],dict(A=(-8,13),B=(-5,-7),C=(7,-7),D=(1,17),O=(-11,2),S=(10,0)))
+
+X=foot(S,C,D)
+draw(9,dict(A=A,B=B,C=C,D=D,O=O,S=S,X=X),paths('ABCDA AC BD SA SB','SC SX SD'),[((O+S)/2,abs(O-S)/2)],dict(A=(-8,12),B=(-7,-7),C=(7,-7),D=(0,17),O=(-10,1),S=(10,2),X=(-10,2)),suffix='-extra')
 
 # 10. The chord is horizontal at half the height of H.
 A=-4+0j; D=0j; C=4.6+0j; B=4.8j; H=1j*(-A.real*C.real/B.imag)
@@ -134,3 +159,7 @@ M=(A+H)/2; J=(B+C)/2; t=H.imag/2
 dx=sqrt(abs(B-C)**2/4-(t-J.imag)**2); P=J.real-dx+1j*t; Q=J.real+dx+1j*t
 assert abs(abs(M-A)**2-abs(M-P)*abs(M-Q)) < 1e-8 and M.real < P.real < Q.real
 draw(10,dict(A=A,B=B,C=C,D=D,H=H,M=M,P=P,Q=Q),paths('ABCA BD AH MQ','MD AP AQ BP BQ'),[(J,abs(B-C)/2)],dict(A=(-6,15),B=(-6,-7),C=(7,14),D=(-5,17),H=(11,4),M=(-10,-4),P=(1,-10),Q=(9,-3)))
+
+K=(H+D)/2
+assert abs(abs(A-P)*abs(C-P)-abs(A-Q)*abs(C-Q))<1e-8
+draw(10,dict(A=A,B=B,C=C,D=D,H=H,M=M,K=K,P=P,Q=Q),paths('ABCA BD MQ MD AH BP BQ','AP AQ PC QC PH QH'),[(J,abs(B-C)/2),(M,abs(M-A))],dict(A=(-8,15),B=(-5,-6),C=(7,15),D=(0,16),H=(10,3),M=(-10,-5),K=(10,15),P=(0,-10),Q=(10,-1)),suffix='-extra')
