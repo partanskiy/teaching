@@ -9,7 +9,12 @@
     8
   ],
   "outcome": {
-    "status": "prepared_not_yet_reported_held"
+    "status": "held",
+    "reported_on": "2026-12-19",
+    "solved_numbers": [1, 7],
+    "remaining_numbers": [2, 3, 4, 5, 6, 8, 9, 10],
+    "individual_vs_class_solutions": "Not specified by the teacher",
+    "evidence": "По сообщению преподавателя, задачи 1 и 7 решили разными способами и подробно разобрали обе."
   },
   "tasks": [
     {
